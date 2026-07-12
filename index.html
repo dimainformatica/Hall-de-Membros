@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+
+html,body{
+    margin:0;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:#000;
+    font-family:Arial,sans-serif;
+}
+
+/* Estrelas */
+
+.star{
+    position:absolute;
+    width:2px;
+    height:2px;
+    background:#fff;
+    border-radius:50%;
+    opacity:.8;
+}
+
+/* Membros */
+
+.m{
+    position:absolute;
+    text-align:center;
+    animation:
+        float var(--speed) linear infinite,
+        bob var(--bob) ease-in-out infinite;
+}
+
+.m img{
+
+    width:90px;
+    height:90px;
+
+    border-radius:50%;
+    object-fit:cover;
+    object-position:center;
+
+    border:3px solid #fff;
+
+    box-shadow:0 0 20px #5cf;
+
+    transition:.3s;
+
+}
+
+.m img:hover{
+
+    transform:scale(1.12);
+
+}
+
+.m div{
+
+    margin-top:8px;
+
+    color:white;
+
+    font-size:14px;
+    font-weight:bold;
+
+    text-shadow:0 0 10px black;
+
+    white-space:nowrap;
+
+}
+
+/* Sobe pela tela */
+
+@keyframes float{
+
+    0%{
+
+        transform:translateY(120vh);
+
+    }
+
+    100%{
+
+        transform:translateY(-140vh);
+
+    }
+
+}
+
+/* Balanço */
+
+@keyframes bob{
+
+    0%,100%{
+
+        margin-left:-8px;
+
+    }
+
+    25%{
+
+        margin-left:8px;
+
+    }
+
+    50%{
+
+        margin-left:-5px;
+
+    }
+
+    75%{
+
+        margin-left:6px;
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<script>
+
+/* Estrelas */
+
+for(let i=0;i<250;i++){
+
+    const s=document.createElement("div");
+
+    s.className="star";
+
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+
+    s.style.opacity=Math.random();
+
+    document.body.appendChild(s);
+
+}
+
+
+/* ===========================================================
+   COLE SUA LISTA let membros = [...] AQUI
+=========================================================== */
+let membros = [
+{ nome:"@1155doET", foto:"imagens/@1155doET.jpg" },
+{ nome:"@ADG.EZEQUIEL", foto:"imagens/@ADG.EZEQUIEL.jpg" },
+{ nome:"@Agente22", foto:"imagens/@Agente22.jpg" },
+{ nome:"@Ajajhshshsh2h3", foto:"imagens/@Ajajhshshsh2h3.jpg" },
+{ nome:"@Apollo_Maciel777", foto:"imagens/@Apollo_Maciel777.jpg" },
+{ nome:"@AssistindoLive123", foto:"imagens/@AssistindoLive123.jpg" },
+{ nome:"@barney-lamar", foto:"imagens/@barney-lamar.jpg" },
+{ nome:"@Bentogdf", foto:"imagens/@Bentogdf.jpg" },
+{ nome:"@Budyinho", foto:"imagens/@Budyinho.jpg" },
+{ nome:"@caiomateus6464", foto:"imagens/@caiomateus6464.jpg" },
+{ nome:"@CANDEIAS_T", foto:"imagens/@CANDEIAS_T.jpg" },
+{ nome:"@CarlosTedyRip", foto:"imagens/@CarlosTedyRip.jpg" },
+{ nome:"@Christopher_Wltz", foto:"imagens/@Christopher_Wltz.jpg" },
+{ nome:"@ClipesdoET", foto:"imagens/@ClipesdoET.jpg" },
+{ nome:"@contemplam", foto:"imagens/@contemplam.jpg" },
+{ nome:"@DallyKnight", foto:"imagens/@DallyKnight.jpg" },
+{ nome:"@darksword9", foto:"imagens/@darksword9.jpg" },
+{ nome:"@dbjuninho", foto:"imagens/@dbjuninho.jpg" },
+{ nome:"@dimainformatica", foto:"imagens/@dimainformatica.jpg" },
+{ nome:"@dimainformencio", foto:"imagens/@dimainformencio.jpg" },
+{ nome:"@diogoarena6694", foto:"imagens/@diogoarena6694.jpg" },
+{ nome:"@Dmarcos14", foto:"imagens/@Dmarcos14.jpg" },
+{ nome:"@duarteclaudion", foto:"imagens/@duarteclaudion.jpg" },
+{ nome:"@ED.SANTOS.E", foto:"imagens/@ED.SANTOS.E.jpg" },
+{ nome:"@elayor4698", foto:"imagens/@elayor4698.jpg" },
+{ nome:"@Fabio_Damas", foto:"imagens/@Fabio_Damas.jpg" },
+{ nome:"@Fazer_f", foto:"imagens/@Fazer_f.jpg" },
+{ nome:"@filipesilvasc", foto:"imagens/@filipesilvasc.jpg" },
+{ nome:"@gabrielvital1429", foto:"imagens/@gabrielvital1429.jpg" },
+{ nome:"@Gabrilles", foto:"imagens/@Gabrilles.jpg" },
+{ nome:"@Gaua2", foto:"imagens/@Gaua2.jpg" },
+{ nome:"@gigabruno", foto:"imagens/@gigabruno.jpg" },
+{ nome:"@GLFutoficial", foto:"imagens/@GLFutoficial.jpg" },
+{ nome:"@Gsuis_", foto:"imagens/@Gsuis_.jpg" },
+{ nome:"@heistingx", foto:"imagens/@heistingx.jpg" },
+{ nome:"@HenrYzKk", foto:"imagens/@HenrYzKk.jpg" },
+{ nome:"@Henrzix_69", foto:"imagens/@Henrzix_69.jpg" },
+{ nome:"@HKSold47", foto:"imagens/@HKSold47.jpg" },
+{ nome:"@HygorMac22", foto:"imagens/@HygorMac22.jpg" },
+{ nome:"@hypixcss2934", foto:"imagens/@hypixcss2934.jpg" },
+{ nome:"@IHATEMYMIND001", foto:"imagens/@IHATEMYMIND001.jpg" },
+{ nome:"@itachiuchiha-jp4on", foto:"imagens/@itachiuchiha-jp4on.jpg" },
+{ nome:"@italojose4790", foto:"imagens/@italojose4790.jpg" },
+{ nome:"@j6plus23", foto:"imagens/@j6plus23.jpg" },
+{ nome:"@Jerffesondelas", foto:"imagens/@Jerffesondelas.jpg" },
+{ nome:"@joa_ot142", foto:"imagens/@joa_ot142.jpg" },
+{ nome:"@Johannnio", foto:"imagens/@Johannnio.jpg" },
+{ nome:"@Juliusdol", foto:"imagens/@Juliusdol.jpg" },
+{ nome:"@Kenjisan_97", foto:"imagens/@Kenjisan_97.jpg" },
+{ nome:"@KennedyVI", foto:"imagens/@KennedyVI.jpg" },
+{ nome:"@lauro7660", foto:"imagens/@lauro7660.jpg" },
+{ nome:"@LnTech13", foto:"imagens/@LnTech13.jpg" },
+{ nome:"@luanunesivo", foto:"imagens/@luanunesivo.jpg" },
+{ nome:"@LuccasSilvaM", foto:"imagens/@LuccasSilvaM.jpg" },
+{ nome:"@lzzy77", foto:"imagens/@lzzy77.jpg" },
+{ nome:"@Magiiiz", foto:"imagens/@Magiiiz.jpg" },
+{ nome:"@MarceloFPS7", foto:"imagens/@MarceloFPS7.jpg" },
+{ nome:"@Marcos-mp3t", foto:"imagens/@Marcos-mp3t.jpg" },
+{ nome:"@marcuus.electronic", foto:"imagens/@marcuus.electronic.jpg" },
+{ nome:"@masterorao7803", foto:"imagens/@masterorao7803.jpg" },
+{ nome:"@matheusgodoy42", foto:"imagens/@matheusgodoy42.jpg" },
+{ nome:"@MatheusXTG", foto:"imagens/@MatheusXTG.jpg" },
+{ nome:"@matleaves", foto:"imagens/@matleaves.jpg" },
+{ nome:"@MEGATRON200579", foto:"imagens/@MEGATRON200579.jpg" },
+{ nome:"@Morpheus_Nox", foto:"imagens/@Morpheus_Nox.jpg" },
+{ nome:"@Msuario", foto:"imagens/@Msuario.jpg" },
+{ nome:"@Nathan_Bierhals", foto:"imagens/@Nathan_Bierhals.jpg" },
+{ nome:"@nebulastorm4847", foto:"imagens/@nebulastorm4847.jpg" },
+{ nome:"@Nicodemos234", foto:"imagens/@Nicodemos234.jpg" },
+{ nome:"@nico_void", foto:"imagens/@nico_void.jpg" },
+{ nome:"@NidoBrOficial", foto:"imagens/@NidoBrOficial.jpg" },
+{ nome:"@nononexe", foto:"imagens/@nononexe.jpg" },
+{ nome:"@noxpater", foto:"imagens/@noxpater.jpg" },
+{ nome:"@pastoracris9595", foto:"imagens/@pastoracris9595.jpg" },
+{ nome:"@pedro.albuquerque", foto:"imagens/@pedro.albuquerque.jpg" },
+{ nome:"@Rafaxilee", foto:"imagens/@Rafaxilee.jpg" },
+{ nome:"@randomhondaeg6sirii486", foto:"imagens/@randomhondaeg6sirii486.jpg" },
+{ nome:"@RenanGameplays_IntelAtomN2600", foto:"imagens/@RenanGameplays_IntelAtomN2600.jpg" },
+{ nome:"@rukaa", foto:"imagens/@rukaa.jpg" },
+{ nome:"@sanx_0", foto:"imagens/@sanx_0.jpg" },
+{ nome:"@saunadefx", foto:"imagens/@saunadefx.jpg" },
+{ nome:"@shaolinmoggadordeporco", foto:"imagens/@shaolinmoggadordeporco.jpg" },
+{ nome:"@ShiroPLAYg", foto:"imagens/@ShiroPLAYg.jpg" },
+{ nome:"@Shitus01", foto:"imagens/@Shitus01.jpg" },
+{ nome:"@shuu007", foto:"imagens/@shuu007.jpg" },
+{ nome:"@theFmGamerHD", foto:"imagens/@theFmGamerHD.jpg" },
+{ nome:"@tiomax1801", foto:"imagens/@tiomax1801.jpg" },
+{ nome:"@vertin999", foto:"imagens/@vertin999.jpg" },
+{ nome:"@VFEツ", foto:"imagens/@VFEツ.jpg" },
+{ nome:"@videomeik", foto:"imagens/@videomeik.jpg" },
+{ nome:"@vinied3tz745", foto:"imagens/@vinied3tz745.jpg" },
+{ nome:"@VOliveira77", foto:"imagens/@VOliveira77.jpg" },
+{ nome:"@Wendell_lm", foto:"imagens/@Wendell_lm.jpg" },
+{ nome:"@WTD_Vini", foto:"imagens/@WTD_Vini.jpg" },
+{ nome:"@xarlreiz", foto:"imagens/@xarlreiz.jpg" },
+{ nome:"@YOUTUBEKAUA2", foto:"imagens/@YOUTUBEKAUA2.jpg" },
+{ nome:"@yscosta91", foto:"imagens/@yscosta91.jpg" },
+{ nome:"@zgabas", foto:"imagens/@zgabas.jpg" }
+];
+/* ===========================================================
+   NÃO ALTERE DAQUI PARA BAIXO
+=========================================================== */
+
+membros.forEach((m)=>{
+
+    const d=document.createElement("div");
+
+    d.className="m";
+
+    d.style.left=(Math.random()*88+2)+"vw";
+
+    d.style.setProperty("--speed",(40+Math.random()*35)+"s");
+
+    d.style.setProperty("--bob",(3+Math.random()*2)+"s");
+
+    d.style.animationDelay=(-Math.random()*70)+"s";
+
+    d.innerHTML=`
+        <img src="${m.foto}" alt="${m.nome}">
+        <div>${m.nome}</div>
+    `;
+
+    document.body.appendChild(d);
+
+});
+
+</script>
+
+</body>
+</html>
